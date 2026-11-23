@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "G. Darius"
+id = "SLES-01314"
+players = 2
+exe = "disc/SLES_013.14"
+disc = "disc/G. Darius (Europe).cue"
+discs = ["disc/G. Darius (Europe).cue"]
+disc_serials = ["SLES-01314"]
+load_address = "0x80010000"
+entry_pc = "0x80010008"
+text_size = "0x0009C000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "G. Darius (Europe) (Track 1).bin"
+cue_name = "G. Darius (Europe).cue"
+boot_exe = "SLES_013.14"
+known_sizes = [630502992]
+known_md5 = [
+  "fdd8a9125b480bfdfdae7c45185fb34a",
+]
+known_sha1 = [
+  "90009154188518d3c5d198ac0c96dfc91b581dc5",
+]
+known_crc32 = [
+  "e37e60b4",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH5552.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "G. Darius Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 2
+required_disc_fp = "6b464df93f38535968330f00f3aeeb6f9d13ebae6d072a4b9f4a37c418cc11d1"
